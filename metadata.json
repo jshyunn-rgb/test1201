@@ -1,0 +1,6 @@
+{
+  "name": "SENS I Smart Sensor Finder",
+  "description": "카탈로그 기반 산업용 압력·온도·진공·레벨 센서 1차 후보 선별 및 사양 비교 도구",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

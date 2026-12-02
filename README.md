@@ -1,11 +1,52 @@
-<div align="center">
+# SENS I · Smart Sensor Finder
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+제조사 **Sensys**의 카탈로그 데이터를 기반으로, 운영 브랜드 **SENS I(센스아이)** 환경에서 압력·온도·진공·레벨 센서의 **1차 후보 선별**, **사양 비교**, **요약 리포트 다운로드(CSV / PDF)** 기능을 제공하는 모바일 우선 정적 웹 애플리케이션입니다.
 
-  <h1>Built with AI Studio</h2>
+> 본 서비스는 로그인, 결제, 데이터베이스, 외부 API, 생성형 AI, 개인정보 수집 및 서버 전송을 사용하지 않는 순수 클라이언트 정적 앱입니다.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 주요 기능
 
-</div>
+1. **센서 종류 선택 (모바일 2×2 / PC 4열)**
+   - **압력**: 게이지압, 절대압, 연성압, 차압 선택
+   - **온도**: 고정 설치형 TSG 3종(`TSG**A/B/C`) 및 휴대용 표시형 `TBH`
+   - **진공**: 게이지 음압, 절대압, 차압 구분 (전용 고진공 제품 미등록 안내 포함)
+   - **레벨**: 압력식 접촉형(`PLF/PLS/PLK`) 전용
+2. **맞춤형 센서 찾기 (1차 후보 선별)**
+   - 필수 측정 범위(`min < max`, 음압/음수 허용) 검증 및 단위 정규화 (`Pa/kPa/MPa/bar/mbar`, `mH2O`, `℃/℉` 공식 `℃=(℉-32)×5/9`)
+   - 압력 기준 혼용 금지 및 카탈로그 구조화 규칙 기반 조건부/제외 판별
+   - 입력 조건 변경 시 기존 후보 결과 및 비교 선택 자동 초기화
+   - 모든 후보 카드에 모델명, 제조사(`Sensys`), 사진, 카탈로그 원문 사양, 후보 선정 이유, 추가 확인 사항, 각주, `PDF 보기` 버튼 및 비교 체크박스 제공
+3. **제품 사양 비교 (`2~3개` 선택)**
+   - 원문 범위, 정확도 및 각주, 출력/배선, 온도, 재질, 옵션/포트, 출처, 추가 확인 사항 비교표
+   - 모바일 환경(`360px`/`390px`)에서 페이지 전체가 아닌 비교표 내부만 좌우 스크롤
+4. **리포트 다운로드 (`Download Report`)**
+   - 선택된 센서(비교 선택 항목 우선, 미선택 시 전체 1차 후보)의 사양, 원문 각주, 입력 조건 및 **추가 확인 사항(Additional Verification Required)**을 포함한 **CSV(UTF-8 BOM)** 및 **인쇄용 요약 PDF** 출력 지원
+5. **기술 상담 및 견적 문의**
+   - `src/data/catalogRules.ts`의 `SENSI_CONSULTATION_CONFIG`에 문의처 미등록 시 안내 문구 표시 (카탈로그 제조사 연락처를 센스아이 연락처로 대체하지 않음)
+
+---
+
+## 로컬 자산 배치 안내
+
+프로젝트에 아래 로컬 자산이 포함되어야 전체 17개 레코드와 사진/PDF가 연결됩니다.
+
+- `public/products.json` : 17개 모델/출력형 레코드
+- `public/images/` : 카탈로그 제품 사진 9개 (온도 대표 카드 `images/tsg-k.png` 포함)
+- `public/catalogs/` : 카탈로그 PDF 9개
+
+> **주의**: 공개 배포 전 카탈로그 사진 및 PDF의 사용 허락 여부를 반드시 확인하세요.
+
+---
+
+## 실행 및 빌드
+
+```bash
+npm install
+npm run dev      # 로컬 개발 서버 (포트 3000)
+npm run lint     # TypeScript 타입 검증
+npm run build    # 프로덕션 정적 빌드 (dist/)
+```
+
+Vercel 배포 시 프레임워크 프리셋으로 `Vite`를 선택하고 Output Directory를 `dist`로 설정하면 정적 배포가 완료됩니다.
